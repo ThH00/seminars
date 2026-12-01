@@ -1,0 +1,20 @@
+# Rebuild the site every day so seminars move from "Upcoming" to "Past"
+# on their own. The site sorts seminars by date only when it is built.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 03:00 UTC (5-6 AM in Beirut)
+  workflow_dispatch:
+
+permissions:
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a GitHub Pages build
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
