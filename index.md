@@ -12,12 +12,12 @@ permalink: /
 
 ## Upcoming Seminars
 
-{% assign today = site.time | date: "%s" %}
+{% assign today = site.time | date: "%Y%m%d" | plus: 0 %}
 {% assign sorted_seminars = site.seminars | sort: "date" %}
 {% assign upcoming_count = 0 %}
 <ul class="seminar-list">
 {% for seminar in sorted_seminars %}
-  {% assign seminar_epoch = seminar.date | date: "%s" %}
+  {% assign seminar_epoch = seminar.date | date: "%Y%m%d" | plus: 0 %}
   {% if seminar_epoch >= today %}
     {% assign upcoming_count = upcoming_count | plus: 1 %}
     <li class="seminar-card">
@@ -43,7 +43,7 @@ permalink: /
 {% assign past_count = 0 %}
 <ul class="seminar-list">
 {% for seminar in sorted_seminars reversed %}
-  {% assign seminar_epoch = seminar.date | date: "%s" %}
+  {% assign seminar_epoch = seminar.date | date: "%Y%m%d" | plus: 0 %}
   {% if seminar_epoch < today %}
     {% assign past_count = past_count | plus: 1 %}
     <li class="seminar-card past">
