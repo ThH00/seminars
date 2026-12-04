@@ -17,4 +17,11 @@ jobs:
       - name: Request a GitHub Pages build
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        # Retry a few times: GitHub's API occasionally fails for a moment.
+        run: |
+          for i in 1 2 3 4 5; do
+            gh api -X POST "repos/${{ github.repository }}/pages/builds" && exit 0
+            echo "Attempt $i failed; retrying in 60s"
+            sleep 60
+          done
+          exit 1
